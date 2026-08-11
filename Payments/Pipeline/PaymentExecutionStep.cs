@@ -13,9 +13,7 @@ public class PaymentExecutionStep : IPaymentStep
         _paymentService = paymentService;
         _order = order;
     }
-        public async Task HandleAsync(
-        decimal amount,
-        Func<Task> next)
+        public async Task HandleAsync(decimal amount,Func<Task> next)
     {
         _paymentService.ProcessPayment(_order);
         await next();

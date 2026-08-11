@@ -25,7 +25,7 @@ public class OrderService
     public async Task ProcessOrderAsync(Order order)
     {
         _orderValidator.ValidateCustomerOrder(order);
-        await _paymentPipeline.Execute(order.Total);
+        await _paymentPipeline.ExecuteAsync(order.Total);
         _notificationService.SendingEmailToCustomer(order);
         _orderRepository.Save(order);
     }

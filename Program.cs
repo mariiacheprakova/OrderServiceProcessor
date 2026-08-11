@@ -5,9 +5,11 @@ using SolidOrderProcessor.Logging;
 using SolidOrderProcessor.Models;
 using SolidOrderProcessor.Notification;
 using SolidOrderProcessor.Observers;
+using SolidOrderProcessor.Payments;
 using SolidOrderProcessor.Payments.Decorators;
 using SolidOrderProcessor.Payments.Factories;
 using SolidOrderProcessor.Payments.Pipeline;
+using SolidOrderProcessor.Payments.Strategies;
 using SolidOrderProcessor.Persistence;
 using SolidOrderProcessor.Services;
 using SolidOrderProcessor.Strategies;
@@ -69,4 +71,4 @@ processor.ProcessPayment();   // Works
 processor = new BrokenPaymentProcessor(logger);
 processor.ProcessPayment();   // Throws NotSupportedException
 var orderFacade = new OrderFacade(orderService,eventPublisher);
-await orderFacade.PlaceOrder(order);
+await orderFacade.PlaceOrderAsync(order);

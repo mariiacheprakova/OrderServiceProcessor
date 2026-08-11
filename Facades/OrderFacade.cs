@@ -15,7 +15,7 @@ public class OrderFacade
     }
     public async Task PlaceOrderAsync(Order order)
     {
-        await _orderService.ProcessOrder(order);
+        await _orderService.ProcessOrderAsync(order);
         _orderEventPublisher.PublishOrderPlaced(order);
     }
 }
